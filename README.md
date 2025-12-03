@@ -168,6 +168,9 @@ Documentation about Yaegi commands and libraries can be found at usual [godoc.or
 
 Key documentation of the internal design: https://marc.vertes.org/yaegi-internals/  Also see [interp/trace.go](interp/trace.go) for helpful printing commands to see what is happening under the hood during compilation.
 
+Additional technical documentation:
+- [Interface Implementation Report](doc/interface-implementation-report.md) - How Yaegi enables interpreted types to implement runtime interfaces
+
 ## Limitations
 
 Beside the known [bugs] which are supposed to be fixed in the short term, there are some limitations not planned to be addressed soon:
