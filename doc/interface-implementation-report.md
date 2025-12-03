@@ -42,7 +42,7 @@ func main() {
 **The Answer**: When `w` (an interpreted `*writer`) is passed to `fmt.Fprint(w io.Writer, ...)`:
 
 1. Yaegi's type checker sees the conversion from `*writer` to `io.Writer`
-2. It calls `genInterfaceWrapper(n, io.Writer)` 
+2. It calls `genInterfaceWrapper(n, reflect.TypeOf((*io.Writer)(nil)).Elem())` 
 3. This creates an instance of `_io_Writer` (the pre-generated wrapper struct)
 4. The `IValue` field is set to the `*writer` instance
 5. The `WWrite` field is set to a function that calls the interpreted `Write` method
@@ -191,7 +191,7 @@ Let's trace what happens when you call `fmt.Fprint(w, "gi")`:
 ```go
 func genInterfaceWrapper(n *node, typ reflect.Type) func(*frame) reflect.Value {
     // Get the pre-generated wrapper struct type for io.Writer
-    // This returns *_io_Writer from stdlib
+    // This returns the reflect.Type of _io_Writer from stdlib
     wrap := getWrapper(n, typ)
     
     // Find methods in the interpreted type
